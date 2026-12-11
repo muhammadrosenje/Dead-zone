@@ -1,0 +1,8 @@
+{
+  "name": "Dead Zone: Survival",
+  "description": "A 3D wave-based zombie survival shooter with A* zombie AI, upgradeable weapons, missions, global leaderboards, and online co-op multiplayer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

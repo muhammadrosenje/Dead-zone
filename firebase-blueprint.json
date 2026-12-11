@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Persistent survivor profile, stats, unlocked weapons, and mission progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user ID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Survivor display callsign",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional user email (owner-private)",
+          "maxLength": 120
+        },
+        "isGuest": {
+          "type": "boolean",
+          "description": "Whether the player signed in anonymously as a guest"
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Persistent salvage coins"
+        },
+        "totalKills": {
+          "type": "integer",
+          "description": "Lifetime zombie eliminations"
+        },
+        "highestWave": {
+          "type": "integer",
+          "description": "Highest wave survived"
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest run score"
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total runs completed"
+        },
+        "suppliesCollected": {
+          "type": "integer",
+          "description": "Total supply pickups collected"
+        },
+        "unlockedWeapons": {
+          "type": "array",
+          "description": "List of unlocked weapon IDs"
+        },
+        "weaponUpgrades": {
+          "type": "object",
+          "description": "Weapon upgrade tiers keyed by weapon ID"
+        },
+        "completedMissions": {
+          "type": "array",
+          "description": "IDs of completed missions"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "isGuest",
+        "coins",
+        "totalKills",
+        "highestWave",
+        "bestScore",
+        "gamesPlayed",
+        "suppliesCollected",
+        "unlockedWeapons",
+        "weaponUpgrades",
+        "completedMissions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public global leaderboard entry without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Survivor display callsign",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "highestWave": {
+          "type": "integer",
+          "description": "Highest wave reached"
+        },
+        "totalKills": {
+          "type": "integer",
+          "description": "Total lifetime zombie kills"
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best single-run score"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "highestWave",
+        "totalKills",
+        "bestScore",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Owner-only survivor profile, weapon unlocks, stats, and mission completion."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Global Top 20 leaderboard entries ranked by highestWave and totalKills."
+    }
+  }
+}
